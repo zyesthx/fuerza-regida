@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Arial Black', sans-serif;
+}
+
+.night {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a0000 0%, #000 70%);
+}
+
+.marlboro-neon {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80vmin;
+  height: 50vmin;
+  text-align: center;
+  animation: pulse-pack 8s infinite ease-in-out;
+}
+
+.pack-glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle, rgba(255,0,0,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: big-red-glow 10s infinite alternate;
+}
+
+.smoke-trail {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 200px;
+  height: 400px;
+  background: linear-gradient(to top, transparent, rgba(255,255,255,0.3), transparent);
+  border-radius: 50% 50% 0 0;
+  transform: translateX(-50%);
+  animation: smoke-rise 12s infinite linear;
+  opacity: 0.6;
+  filter: blur(20px);
+}
+
+.logo-text {
+  font-size: 12vw;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 
+    0 0 20px #ff0000,
+    0 0 40px #ff4500,
+    0 0 80px #ff0000,
+    0 0 120px #ff4500;
+  letter-spacing: 1vw;
+  background: linear-gradient(90deg, #fff, #ff4500, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neon-flicker 4s infinite alternate;
+}
+
+.warning {
+  font-size: 1.5vw;
+  color: #ffcc00;
+  margin-top: 4vh;
+  text-shadow: 0 0 15px #ffcc00;
+  opacity: 0.8;
+}
+
+.fuerza-regida-vibe {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+}
+
+.stage-lights {
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(from 0deg, transparent, #ff0000, #000, #ff4500, transparent);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: rotate-lights 20s linear infinite;
+  opacity: 0.5;
+}
+
+.fr-logo {
+  font-size: 10vw;
+  font-weight: 900;
+  color: #ff0000;
+  text-shadow: 
+    0 0 30px #000,
+    0 0 60px #ff0000,
+    0 0 100px #ff4500;
+  letter-spacing: 0.8vw;
+  animation: shake 6s infinite;
+}
+
+.fr-text {
+  font-size: 3.5vw;
+  color: #fff;
+  margin-top: 2vh;
+  text-shadow: 0 0 20px #ff0000;
+  animation: fadeIn 5s ease-out;
+}
+
+.corridos-glow {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle, rgba(0,0,0,0.8), transparent);
+  pointer-events: none;
+}
+
+/* Animaciones temáticas */
+@keyframes pulse-pack {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.05); }
+}
+
+@keyframes big-red-glow {
+  0% { opacity: 0.3; transform: scale(0.9); }
+  100% { opacity: 0.7; transform: scale(1.3); }
+}
+
+@keyframes smoke-rise {
+  0% { transform: translateX(-50%) translateY(0); opacity: 0.6; }
+  100% { transform: translateX(-50%) translateY(-150%); opacity: 0; }
+}
+
+@keyframes neon-flicker {
+  0%, 100% { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff4500; }
+  50% { text-shadow: 0 0 40px #ff0000, 0 0 80px #ff4500, 0 0 120px #fff; }
+}
+
+@keyframes rotate-lights {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(calc(-50% + 10px)) translateY(0); }
+  20%, 40%, 60%, 80% { transform: translateX(calc(-50% - 10px)) translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
